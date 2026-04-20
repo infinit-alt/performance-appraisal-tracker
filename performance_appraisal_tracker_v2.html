@@ -1,0 +1,603 @@
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=DM+Mono:wght@400;500&display=swap');
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+--ink:#0d0d14;--ink2:#2f2f5b;--ink3:#8585a8;--ink4:#b8b8d0;
+--paper:#ffffff;--paper2:#f6f6fb;--paper3:#ededf7;
+--violet:#5b4cf5;--violet2:#7c6ff7;--violet3:#ede9ff;--violet4:#c4bcff;
+--emerald:#12b76a;--emerald2:#d1fadf;
+--amber:#f79009;--amber2:#fef3c7;
+--rose:#f43f5e;--rose2:#ffe4e8;
+--sky:#0ea5e9;--sky2:#e0f2fe;
+--r:14px;--r2:10px;--r3:8px;
+--shadow:0 2px 12px rgba(91,76,245,0.08);
+--shadow2:0 8px 32px rgba(91,76,245,0.14);
+}
+body{font-family:'Plus Jakarta Sans',sans-serif;background-color:#020511;background-image:radial-gradient(circle at 10% 15%, rgba(139,92,246,0.24) 0%, transparent 22%),radial-gradient(circle at 85% 18%, rgba(14,165,233,0.16) 0%, transparent 18%),radial-gradient(circle at 50% 72%, rgba(249,115,22,0.12) 0%, transparent 28%),linear-gradient(180deg, rgba(2,4,15,0.96), rgba(5,10,30,0.92));color:#f4f7ff;min-height:100vh;font-size:14px;line-height:1.5;background-attachment:fixed;background-repeat:no-repeat;background-size:cover;}
+.app{display:grid;grid-template-columns:256px 1fr;min-height:100vh;position:relative;z-index:1}
+
+/* SIDEBAR */
+.sidebar{background:var(--ink);display:flex;flex-direction:column;padding:0;position:sticky;top:0;height:100vh;overflow-y:auto}
+.sb-top{padding:28px 20px 20px;border-bottom:1px solid rgba(255,255,255,0.07)}
+.sb-logo{display:flex;align-items:center;gap:12px;margin-bottom:4px}
+.sb-logo-icon{width:36px;height:36px;background:var(--violet);border-radius:10px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.sb-logo-icon svg{width:18px;height:18px;fill:none;stroke:#fff;stroke-width:2;stroke-linecap:round}
+.sb-logo-name{font-size:15px;font-weight:700;color:#fff;letter-spacing:-0.2px}
+.sb-logo-tag{font-size:11px;color:rgba(255,255,255,0.3);margin-top:1px}
+.sb-nav{flex:1;padding:16px 12px}
+.sb-section-label{font-size:10px;font-weight:700;color:rgba(255,255,255,0.2);letter-spacing:.12em;text-transform:uppercase;padding:0 8px;margin:16px 0 6px}
+.sb-section-label:first-child{margin-top:0}
+.nav-item{display:flex;align-items:center;gap:11px;padding:10px 12px;border-radius:var(--r3);cursor:pointer;color:rgba(255,255,255,0.45);font-size:13px;font-weight:500;margin-bottom:2px;transition:all .18s;position:relative}
+.nav-item:hover{background:rgba(255,255,255,0.07);color:rgba(255,255,255,0.8)}
+.nav-item.active{background:var(--violet);color:#fff}
+.nav-item.active .nav-icon-wrap{background:rgba(255,255,255,0.2)}
+.nav-icon-wrap{width:28px;height:28px;border-radius:7px;background:rgba(255,255,255,0.07);display:flex;align-items:center;justify-content:center;flex-shrink:0;transition:background .18s}
+.nav-icon-wrap svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.nav-badge{margin-left:auto;background:rgba(255,255,255,0.12);color:#fff;font-size:10px;padding:2px 7px;border-radius:20px;font-family:'DM Mono',monospace;font-weight:500}
+.nav-item.active .nav-badge{background:rgba(255,255,255,0.25)}
+.sb-bottom{padding:16px 12px;border-top:1px solid rgba(255,255,255,0.07)}
+.sb-user{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:var(--r3)}
+.sb-avatar{width:34px;height:34px;border-radius:50%;background:var(--violet2);display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;color:#fff;flex-shrink:0}
+.sb-user-name{font-size:13px;font-weight:600;color:rgba(255,255,255,0.85)}
+.sb-user-role{font-size:11px;color:rgba(255,255,255,0.3)}
+
+/* MAIN */
+.main{display:flex;flex-direction:column;min-height:100vh;overflow:hidden}
+.topbar{background:var(--paper);border-bottom:1px solid var(--paper3);padding:0 28px;height:64px;display:flex;align-items:center;justify-content:space-between;flex-shrink:0}
+.topbar-left{display:flex;flex-direction:column}
+.topbar-title{font-size:17px;font-weight:700;color:var(--ink);letter-spacing:-0.3px}
+.topbar-sub{font-size:12px;color:var(--ink3);margin-top:1px}
+.topbar-right{display:flex;align-items:center;gap:10px}
+
+/* BUTTONS */
+.btn{display:inline-flex;align-items:center;gap:7px;padding:9px 18px;border-radius:var(--r3);font-size:13px;font-weight:600;cursor:pointer;border:none;font-family:'Plus Jakarta Sans',sans-serif;transition:all .16s;white-space:nowrap}
+.btn svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0}
+.btn-primary{background:var(--violet);color:#fff}
+.btn-primary:hover{background:var(--violet2);transform:translateY(-1px)}
+.btn-primary:active{transform:translateY(0)}
+.btn-ghost{background:var(--paper2);color:var(--ink2);border:1.5px solid var(--paper3)}
+.btn-ghost:hover{background:var(--paper3);border-color:var(--violet4)}
+.btn-sm{padding:6px 13px;font-size:12px}
+.btn-danger{background:var(--rose2);color:var(--rose);border:1px solid rgba(244,63,94,0.2)}
+.btn-danger:hover{background:#ffd6db}
+.btn-success{background:var(--emerald2);color:#057a55;border:1px solid rgba(18,183,106,0.2)}
+
+/* CONTENT */
+.content{padding:24px 28px;flex:1;overflow-y:auto;max-height:calc(100vh - 64px)}
+.page{display:none}
+.page.active{display:block}
+
+/* STAT CARDS */
+.stats-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:24px}
+.stat-card{background:var(--paper);border-radius:var(--r);padding:20px 22px;border:1.5px solid var(--paper3);position:relative;overflow:hidden;transition:transform .2s,box-shadow .2s}
+.stat-card:hover{transform:translateY(-2px);box-shadow:var(--shadow2)}
+.stat-stripe{position:absolute;top:0;left:0;right:0;height:3px;border-radius:var(--r) var(--r) 0 0}
+.s-violet .stat-stripe{background:var(--violet)}
+.s-emerald .stat-stripe{background:var(--emerald)}
+.s-amber .stat-stripe{background:var(--amber)}
+.s-sky .stat-stripe{background:var(--sky)}
+.stat-icon{width:40px;height:40px;border-radius:10px;display:flex;align-items:center;justify-content:center;margin-bottom:14px}
+.s-violet .stat-icon{background:var(--violet3)}
+.s-emerald .stat-icon{background:var(--emerald2)}
+.s-amber .stat-icon{background:var(--amber2)}
+.s-sky .stat-icon{background:var(--sky2)}
+.stat-icon svg{width:18px;height:18px;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.s-violet .stat-icon svg{stroke:var(--violet)}
+.s-emerald .stat-icon svg{stroke:var(--emerald)}
+.s-amber .stat-icon svg{stroke:var(--amber)}
+.s-sky .stat-icon svg{stroke:var(--sky)}
+.stat-val{font-size:28px;font-weight:800;color:var(--ink);letter-spacing:-1px;font-family:'DM Mono',monospace;line-height:1}
+.stat-label{font-size:12px;color:var(--ink3);margin-top:5px;font-weight:500}
+.stat-pill{display:inline-flex;align-items:center;font-size:11px;font-weight:600;padding:3px 8px;border-radius:20px;margin-top:8px}
+.pill-up{background:var(--emerald2);color:#057a55}
+.pill-neutral{background:var(--paper2);color:var(--ink3)}
+
+/* TABLE CARD */
+.tcard{background:var(--paper);border-radius:var(--r);border:1.5px solid var(--paper3);overflow:hidden;margin-bottom:20px}
+.tcard-head{padding:16px 22px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--paper3)}
+.tcard-title{font-size:14px;font-weight:700;color:var(--ink)}
+.tcard-sub{font-size:12px;color:var(--ink3);margin-top:1px}
+.search-box{background:var(--paper2);border:1.5px solid var(--paper3);border-radius:var(--r3);padding:8px 14px;color:var(--ink);font-family:'Plus Jakarta Sans',sans-serif;font-size:13px;outline:none;transition:border .15s;width:210px}
+.search-box:focus{border-color:var(--violet)}
+.search-box::placeholder{color:var(--ink4)}
+table{width:100%;border-collapse:collapse}
+thead{background:var(--paper2)}
+th{padding:11px 18px;text-align:left;font-size:11px;font-weight:700;color:var(--ink3);text-transform:uppercase;letter-spacing:.08em;white-space:nowrap}
+td{padding:14px 18px;border-top:1px solid var(--paper3);font-size:13px;vertical-align:middle}
+tr:hover td{background:rgba(91,76,245,0.02)}
+.emp-cell{display:flex;align-items:center;gap:12px}
+.avatar{width:36px;height:36px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;flex-shrink:0;letter-spacing:.5px}
+.emp-name{font-weight:600;font-size:13px;color:var(--ink)}
+.emp-sub{font-size:11px;color:var(--ink3);margin-top:2px}
+
+/* BADGES */
+.badge{display:inline-flex;align-items:center;padding:4px 10px;border-radius:20px;font-size:11px;font-weight:700;letter-spacing:.02em}
+.b-exc{background:var(--emerald2);color:#027a48}
+.b-good{background:var(--sky2);color:#0369a1}
+.b-avg{background:var(--amber2);color:#b45309}
+.b-poor{background:var(--rose2);color:#be123c}
+.b-pend{background:var(--violet3);color:#4338ca}
+.b-done{background:var(--emerald2);color:#027a48}
+.b-dept{font-weight:600}
+
+/* STARS */
+.stars{color:var(--amber);font-size:13px;letter-spacing:2px}
+
+/* PROGRESS */
+.prog-wrap{background:var(--paper3);border-radius:20px;height:6px;overflow:hidden;width:90px}
+.prog-fill{height:100%;border-radius:20px}
+
+/* CHART */
+.charts-row{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:20px}
+.chart-card{background:var(--paper);border-radius:var(--r);border:1.5px solid var(--paper3);padding:22px}
+.chart-title{font-size:13px;font-weight:700;color:var(--ink);margin-bottom:18px}
+.bar-chart{display:flex;align-items:flex-end;gap:10px;height:130px}
+.bar-col{flex:1;display:flex;flex-direction:column;align-items:center;gap:5px;height:100%}
+.bar-body{width:100%;border-radius:6px 6px 0 0;min-height:6px}
+.bar-lbl{font-size:10px;color:var(--ink3);font-weight:600}
+.bar-num{font-size:11px;font-weight:700;font-family:'DM Mono';color:var(--ink2)}
+
+/* MODAL */
+.modal-bg{display:none;position:fixed;inset:0;background:rgba(13,13,20,0.55);z-index:200;align-items:center;justify-content:center}
+.modal-bg.open{display:flex}
+.modal{background:var(--paper);border-radius:var(--r);border:1.5px solid var(--paper3);padding:32px;width:560px;max-height:88vh;overflow-y:auto;box-shadow:var(--shadow2)}
+.modal-hd{display:flex;align-items:center;justify-content:space-between;margin-bottom:24px}
+.modal-title{font-size:17px;font-weight:800;color:var(--ink);letter-spacing:-0.3px}
+.modal-close{background:var(--paper2);border:none;width:32px;height:32px;border-radius:50%;cursor:pointer;font-size:16px;color:var(--ink3);display:flex;align-items:center;justify-content:center;transition:background .15s}
+.modal-close:hover{background:var(--paper3)}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.fg{display:flex;flex-direction:column;gap:7px}
+.fg.full{grid-column:1/-1}
+.fl{font-size:11px;font-weight:700;color:var(--ink3);text-transform:uppercase;letter-spacing:.08em}
+.fi{background:var(--paper2);border:1.5px solid var(--paper3);border-radius:var(--r3);padding:10px 14px;color:var(--ink);font-family:'Plus Jakarta Sans',sans-serif;font-size:13px;outline:none;transition:border .15s;font-weight:500}
+.fi:focus{border-color:var(--violet);background:var(--paper)}
+.fi::placeholder{color:var(--ink4)}
+select.fi option{background:var(--paper)}
+textarea.fi{resize:vertical;min-height:80px}
+.modal-foot{display:flex;gap:10px;margin-top:24px;justify-content:flex-end;padding-top:20px;border-top:1px solid var(--paper3)}
+
+/* SCORE BTNS */
+.score-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
+.score-btn{border:1.5px solid var(--paper3);background:var(--paper2);border-radius:var(--r3);padding:10px 6px;cursor:pointer;font-family:'Plus Jakarta Sans',sans-serif;transition:all .15s;text-align:center}
+.score-btn:hover{border-color:var(--violet4);background:var(--violet3)}
+.score-btn.active{background:var(--violet);border-color:var(--violet);color:#fff}
+.score-btn .score-num{font-size:18px;font-weight:800;display:block;font-family:'DM Mono'}
+.score-btn .score-lbl{font-size:10px;font-weight:600;display:block;margin-top:2px;opacity:.8}
+
+/* FILTER CHIPS */
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
+.chip{padding:6px 16px;border-radius:20px;border:1.5px solid var(--paper3);background:var(--paper);color:var(--ink3);font-size:12px;font-weight:600;cursor:pointer;font-family:'Plus Jakarta Sans',sans-serif;transition:all .15s}
+.chip:hover{border-color:var(--violet4);color:var(--violet)}
+.chip.on{background:var(--violet);border-color:var(--violet);color:#fff}
+
+/* GOALS */
+.goal-card{background:var(--paper);border-radius:var(--r);border:1.5px solid var(--paper3);margin-bottom:16px;overflow:hidden}
+.goal-card-head{padding:16px 20px;border-bottom:1px solid var(--paper3);display:flex;align-items:center;justify-content:space-between}
+.goal-item{display:flex;align-items:flex-start;gap:14px;padding:14px 20px;border-bottom:1px solid var(--paper3)}
+.goal-item:last-child{border-bottom:none}
+.goal-check{width:22px;height:22px;border-radius:50%;border:2px solid var(--paper3);display:flex;align-items:center;justify-content:center;cursor:pointer;flex-shrink:0;transition:all .15s;margin-top:1px}
+.goal-check:hover{border-color:var(--emerald)}
+.goal-check.done{background:var(--emerald);border-color:var(--emerald)}
+.goal-check.done svg{stroke:#fff}
+.goal-check svg{width:11px;height:11px;fill:none;stroke:var(--paper3);stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
+.goal-body{flex:1}
+.goal-title{font-size:13px;font-weight:600;color:var(--ink);transition:color .15s}
+.goal-title.done{text-decoration:line-through;color:var(--ink4)}
+.goal-meta{display:flex;align-items:center;gap:8px;margin-top:6px}
+.goal-desc{font-size:12px;color:var(--ink3);margin-top:4px}
+
+/* TOAST */
+.toast-wrap{position:fixed;bottom:24px;right:24px;z-index:999;display:flex;flex-direction:column;gap:8px;pointer-events:none}
+.toast{background:var(--ink);color:#fff;padding:14px 20px;border-radius:var(--r3);font-size:13px;font-weight:600;transform:translateX(120%);opacity:0;transition:all .35s cubic-bezier(.34,1.56,.64,1);pointer-events:auto;display:flex;align-items:center;gap:10px;min-width:260px}
+.toast.show{transform:translateX(0);opacity:1}
+.toast-dot{width:8px;height:8px;border-radius:50%;flex-shrink:0}
+.toast.success .toast-dot{background:var(--emerald)}
+.toast.error .toast-dot{background:var(--rose)}
+
+/* ANALYTICS */
+.lboard-rank{width:32px;height:32px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:13px;font-family:'DM Mono'}
+.rank-1{background:var(--amber2);color:#b45309}
+.rank-2{background:var(--paper3);color:var(--ink2)}
+.rank-3{background:#fde4d4;color:#c2410c}
+
+/* EMPTY */
+.empty-state{text-align:center;padding:52px 24px;color:var(--ink3)}
+.empty-icon-wrap{width:56px;height:56px;border-radius:16px;background:var(--paper2);border:1.5px solid var(--paper3);display:flex;align-items:center;justify-content:center;margin:0 auto 16px}
+.empty-icon-wrap svg{width:24px;height:24px;fill:none;stroke:var(--ink4);stroke-width:1.5;stroke-linecap:round}
+.empty-title{font-size:14px;font-weight:700;color:var(--ink2);margin-bottom:4px}
+.empty-txt{font-size:13px;color:var(--ink3)}
+</style>
+
+<div class="app">
+<aside class="sidebar">
+  <div class="sb-top">
+    <div class="sb-logo">
+      <div class="sb-logo-icon"><svg viewBox="0 0 24 24"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h11"/></svg></div>
+      <div><div class="sb-logo-name">AppraisalPro</div><div class="sb-logo-tag">HR Performance Suite</div></div>
+    </div>
+  </div>
+  <div class="sb-nav">
+    <div class="sb-section-label">Main</div>
+    <div class="nav-item active" onclick="go('dash')"><div class="nav-icon-wrap"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg></div>Dashboard</div>
+    <div class="nav-item" onclick="go('employees')"><div class="nav-icon-wrap"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/></svg></div>Employees<span class="nav-badge" id="nb-emp">0</span></div>
+    <div class="sb-section-label">Appraisals</div>
+    <div class="nav-item" onclick="go('reviews')"><div class="nav-icon-wrap"><svg viewBox="0 0 24 24"><path d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5"/><path d="M17.5 3.5a2.121 2.121 0 013 3L12 15l-4 1 1-4 7.5-7.5z"/></svg></div>Reviews<span class="nav-badge" id="nb-rev">0</span></div>
+    <div class="nav-item" onclick="go('goals')"><div class="nav-icon-wrap"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg></div>Goals<span class="nav-badge" id="nb-goal">0</span></div>
+    <div class="sb-section-label">Insights</div>
+    <div class="nav-item" onclick="go('analytics')"><div class="nav-icon-wrap"><svg viewBox="0 0 24 24"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg></div>Analytics</div>
+  </div>
+  <div class="sb-bottom">
+    <div class="sb-user">
+      <div class="sb-avatar">HR</div>
+      <div><div class="sb-user-name">HR Admin</div><div class="sb-user-role">Administrator</div></div>
+    </div>
+  </div>
+</aside>
+
+<div class="main">
+
+<!-- DASHBOARD -->
+<div id="p-dash" class="page active">
+  <div class="topbar">
+    <div class="topbar-left"><div class="topbar-title">Dashboard</div><div class="topbar-sub">Performance overview · Q2 2025</div></div>
+    <div class="topbar-right"><button class="btn btn-primary" onclick="openM('emp')"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add Employee</button></div>
+  </div>
+  <div class="content">
+    <div class="stats-grid">
+      <div class="stat-card s-violet"><div class="stat-stripe"></div><div class="stat-icon"><svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87"/><path d="M16 3.13a4 4 0 010 7.75"/></svg></div><div class="stat-val" id="s-total">0</div><div class="stat-label">Total Employees</div><div class="stat-pill pill-neutral" id="s-total-s">Active</div></div>
+      <div class="stat-card s-emerald"><div class="stat-stripe"></div><div class="stat-icon"><svg viewBox="0 0 24 24"><polyline points="9 11 12 14 22 4"/><path d="M21 12v7a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h11"/></svg></div><div class="stat-val" id="s-done">0</div><div class="stat-label">Reviews Completed</div><div class="stat-pill pill-up" id="s-done-s">This cycle</div></div>
+      <div class="stat-card s-amber"><div class="stat-stripe"></div><div class="stat-icon"><svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></div><div class="stat-val" id="s-avg">—</div><div class="stat-label">Avg Rating Score</div><div class="stat-pill pill-neutral">Out of 5.0</div></div>
+      <div class="stat-card s-sky"><div class="stat-stripe"></div><div class="stat-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg></div><div class="stat-val" id="s-goals">0</div><div class="stat-label">Goals Achieved</div><div class="stat-pill pill-up" id="s-goals-s">Completed</div></div>
+    </div>
+    <div class="charts-row">
+      <div class="chart-card"><div class="chart-title">Rating distribution</div><div class="bar-chart" id="dash-dist"></div></div>
+      <div class="chart-card"><div class="chart-title">Department avg score</div><div id="dash-dept" style="margin-top:4px"></div></div>
+    </div>
+    <div class="tcard">
+      <div class="tcard-head"><div><div class="tcard-title">Recent reviews</div><div class="tcard-sub">Latest performance appraisals</div></div><button class="btn btn-ghost btn-sm" onclick="go('reviews')">View all →</button></div>
+      <table><thead><tr><th>Employee</th><th>Department</th><th>Score</th><th>Rating</th><th>Status</th><th>Date</th></tr></thead><tbody id="dash-rev-body"></tbody></table>
+    </div>
+  </div>
+</div>
+
+<!-- EMPLOYEES -->
+<div id="p-employees" class="page">
+  <div class="topbar">
+    <div class="topbar-left"><div class="topbar-title">Employees</div><div class="topbar-sub">Manage your team members</div></div>
+    <div class="topbar-right">
+      <input class="search-box" id="emp-search" placeholder="Search name, role..." oninput="renderEmps()">
+      <button class="btn btn-primary" onclick="openM('emp')"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add Employee</button>
+    </div>
+  </div>
+  <div class="content">
+    <div class="chips" id="dept-chips"></div>
+    <div class="tcard">
+      <table><thead><tr><th>Employee</th><th>Department</th><th>Position</th><th>Joined</th><th>Avg Score</th><th>Rating</th><th>Actions</th></tr></thead><tbody id="emp-body"></tbody></table>
+      <div id="emp-empty" class="empty-state" style="display:none"><div class="empty-icon-wrap"><svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/></svg></div><div class="empty-title">No employees found</div><div class="empty-txt">Add your first team member to get started</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- REVIEWS -->
+<div id="p-reviews" class="page">
+  <div class="topbar">
+    <div class="topbar-left"><div class="topbar-title">Performance Reviews</div><div class="topbar-sub">All appraisal records</div></div>
+    <div class="topbar-right">
+      <input class="search-box" id="rev-search" placeholder="Search reviews..." oninput="renderRevs()">
+      <button class="btn btn-primary" onclick="openM('rev')"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add Review</button>
+    </div>
+  </div>
+  <div class="content">
+    <div class="tcard">
+      <table><thead><tr><th>Employee</th><th>Reviewer</th><th>Period</th><th>Score</th><th>Strengths</th><th>Status</th><th>Actions</th></tr></thead><tbody id="rev-body"></tbody></table>
+      <div id="rev-empty" class="empty-state" style="display:none"><div class="empty-icon-wrap"><svg viewBox="0 0 24 24"><path d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5"/></svg></div><div class="empty-title">No reviews yet</div><div class="empty-txt">Start by adding a performance review</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- GOALS -->
+<div id="p-goals" class="page">
+  <div class="topbar">
+    <div class="topbar-left"><div class="topbar-title">Goals</div><div class="topbar-sub">Employee objectives and milestones</div></div>
+    <div class="topbar-right"><button class="btn btn-primary" onclick="openM('goal')"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add Goal</button></div>
+  </div>
+  <div class="content">
+    <div id="goals-wrap"></div>
+    <div id="goals-empty" class="empty-state" style="display:none"><div class="empty-icon-wrap"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg></div><div class="empty-title">No goals defined</div><div class="empty-txt">Add goals to track employee progress</div></div>
+  </div>
+</div>
+
+<!-- ANALYTICS -->
+<div id="p-analytics" class="page">
+  <div class="topbar">
+    <div class="topbar-left"><div class="topbar-title">Analytics</div><div class="topbar-sub">Performance insights and rankings</div></div>
+  </div>
+  <div class="content">
+    <div class="stats-grid" style="grid-template-columns:repeat(3,1fr)">
+      <div class="stat-card s-violet"><div class="stat-stripe"></div><div class="stat-icon"><svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></div><div class="stat-val" style="font-size:16px;font-weight:800" id="a-top">—</div><div class="stat-label">Top Performer</div><div class="stat-pill pill-up" id="a-top-s">—</div></div>
+      <div class="stat-card s-emerald"><div class="stat-stripe"></div><div class="stat-icon"><svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/></svg></div><div class="stat-val" style="font-size:16px;font-weight:800" id="a-dept">—</div><div class="stat-label">Top Department</div><div class="stat-pill pill-up">Highest avg</div></div>
+      <div class="stat-card s-amber"><div class="stat-stripe"></div><div class="stat-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></div><div class="stat-val" id="a-pend">0</div><div class="stat-label">Pending Reviews</div><div class="stat-pill pill-neutral">Awaiting</div></div>
+    </div>
+    <div class="chart-card" style="margin-bottom:20px"><div class="chart-title">All employee avg scores</div><div class="bar-chart" id="a-all-chart" style="height:150px"></div></div>
+    <div class="tcard">
+      <div class="tcard-head"><div class="tcard-title">Performance leaderboard</div></div>
+      <table><thead><tr><th>Rank</th><th>Employee</th><th>Department</th><th>Avg Score</th><th>Reviews</th><th>Rating</th></tr></thead><tbody id="lb-body"></tbody></table>
+    </div>
+  </div>
+</div>
+
+</div>
+</div>
+
+<!-- MODALS -->
+<div class="modal-bg" id="m-emp">
+  <div class="modal">
+    <div class="modal-hd"><div class="modal-title">Add New Employee</div><button class="modal-close" onclick="closeM('emp')">✕</button></div>
+    <div class="form-grid">
+      <div class="fg"><label class="fl">First Name</label><input class="fi" id="e-fn" placeholder="Priya"></div>
+      <div class="fg"><label class="fl">Last Name</label><input class="fi" id="e-ln" placeholder="Sharma"></div>
+      <div class="fg"><label class="fl">Department</label><select class="fi" id="e-dept"><option>Engineering</option><option>Marketing</option><option>HR</option><option>Sales</option><option>Finance</option><option>Operations</option><option>Design</option><option>Product</option></select></div>
+      <div class="fg"><label class="fl">Position</label><input class="fi" id="e-pos" placeholder="Senior Developer"></div>
+      <div class="fg"><label class="fl">Email</label><input class="fi" id="e-email" type="email" placeholder="priya@company.com"></div>
+      <div class="fg"><label class="fl">Join Date</label><input class="fi" id="e-join" type="date"></div>
+      <div class="fg"><label class="fl">Salary (USD)</label><input class="fi" id="e-sal" type="number" placeholder="75000"></div>
+      <div class="fg"><label class="fl">Manager</label><input class="fi" id="e-mgr" placeholder="Rajesh Kumar"></div>
+    </div>
+    <div class="modal-foot"><button class="btn btn-ghost" onclick="closeM('emp')">Cancel</button><button class="btn btn-primary" onclick="addEmp()">Add Employee</button></div>
+  </div>
+</div>
+
+<div class="modal-bg" id="m-rev">
+  <div class="modal">
+    <div class="modal-hd"><div class="modal-title">Add Performance Review</div><button class="modal-close" onclick="closeM('rev')">✕</button></div>
+    <div class="form-grid">
+      <div class="fg full"><label class="fl">Employee</label><select class="fi" id="r-emp"></select></div>
+      <div class="fg"><label class="fl">Reviewer Name</label><input class="fi" id="r-rvr" placeholder="HR Manager"></div>
+      <div class="fg"><label class="fl">Review Period</label><input class="fi" id="r-per" placeholder="Q2 2025"></div>
+      <div class="fg full"><label class="fl">Score</label>
+        <div class="score-grid" id="score-grid">
+          <div class="score-btn" onclick="pickScore(1)"><span class="score-num">1</span><span class="score-lbl">Poor</span></div>
+          <div class="score-btn" onclick="pickScore(2)"><span class="score-num">2</span><span class="score-lbl">Below</span></div>
+          <div class="score-btn" onclick="pickScore(3)"><span class="score-num">3</span><span class="score-lbl">Average</span></div>
+          <div class="score-btn" onclick="pickScore(4)"><span class="score-num">4</span><span class="score-lbl">Good</span></div>
+          <div class="score-btn" onclick="pickScore(5)"><span class="score-num">5</span><span class="score-lbl">Excellent</span></div>
+        </div>
+      </div>
+      <div class="fg full"><label class="fl">Status</label><select class="fi" id="r-status"><option>Completed</option><option>Pending</option><option>In Progress</option></select></div>
+      <div class="fg full"><label class="fl">Comments</label><textarea class="fi" id="r-cmt" placeholder="Performance summary and feedback..."></textarea></div>
+      <div class="fg"><label class="fl">Strengths</label><input class="fi" id="r-str" placeholder="Leadership, Communication..."></div>
+      <div class="fg"><label class="fl">Areas to Improve</label><input class="fi" id="r-imp" placeholder="Time management..."></div>
+    </div>
+    <div class="modal-foot"><button class="btn btn-ghost" onclick="closeM('rev')">Cancel</button><button class="btn btn-primary" onclick="addRev()">Save Review</button></div>
+  </div>
+</div>
+
+<div class="modal-bg" id="m-goal">
+  <div class="modal">
+    <div class="modal-hd"><div class="modal-title">Add Goal</div><button class="modal-close" onclick="closeM('goal')">✕</button></div>
+    <div class="form-grid">
+      <div class="fg full"><label class="fl">Employee</label><select class="fi" id="g-emp"></select></div>
+      <div class="fg full"><label class="fl">Goal Title</label><input class="fi" id="g-title" placeholder="Complete AWS certification"></div>
+      <div class="fg"><label class="fl">Category</label><select class="fi" id="g-cat"><option>Technical</option><option>Leadership</option><option>Communication</option><option>Productivity</option><option>Learning</option><option>Revenue</option></select></div>
+      <div class="fg"><label class="fl">Due Date</label><input class="fi" id="g-due" type="date"></div>
+      <div class="fg full"><label class="fl">Description</label><textarea class="fi" id="g-desc" placeholder="Describe the goal in detail..."></textarea></div>
+    </div>
+    <div class="modal-foot"><button class="btn btn-ghost" onclick="closeM('goal')">Cancel</button><button class="btn btn-primary" onclick="addGoal()">Add Goal</button></div>
+  </div>
+</div>
+
+<div class="toast-wrap"><div class="toast" id="toast"><div class="toast-dot"></div><span id="toast-msg"></span></div></div>
+
+<script>
+let emps=JSON.parse(localStorage.getItem('ap2_e')||'[]');
+let revs=JSON.parse(localStorage.getItem('ap2_r')||'[]');
+let goals=JSON.parse(localStorage.getItem('ap2_g')||'[]');
+let selScore=0,deptFilter='All';
+
+if(!emps.length){
+emps=[
+{id:1,fn:'Priya',ln:'Sharma',dept:'Engineering',pos:'Senior Developer',email:'priya@corp.com',join:'2021-03-15',sal:85000,mgr:'Rajesh Kumar'},
+{id:2,fn:'Arjun',ln:'Mehta',dept:'Marketing',pos:'Marketing Lead',email:'arjun@corp.com',join:'2020-07-01',sal:72000,mgr:'Sunita Rao'},
+{id:3,fn:'Sita',ln:'Patel',dept:'HR',pos:'HR Manager',email:'sita@corp.com',join:'2019-01-10',sal:68000,mgr:'Vikram Das'},
+{id:4,fn:'Kiran',ln:'Rao',dept:'Sales',pos:'Sales Executive',email:'kiran@corp.com',join:'2022-05-20',sal:55000,mgr:'Meena Nair'},
+{id:5,fn:'Amit',ln:'Singh',dept:'Finance',pos:'Financial Analyst',email:'amit@corp.com',join:'2020-11-30',sal:78000,mgr:'Pooja Gupta'},
+{id:6,fn:'Neha',ln:'Verma',dept:'Design',pos:'UI/UX Designer',email:'neha@corp.com',join:'2021-08-15',sal:70000,mgr:'Rajesh Kumar'},
+];
+revs=[
+{id:1,eid:1,rvr:'Rajesh Kumar',per:'Q1 2025',score:5,status:'Completed',cmt:'Exceptional performance. Led platform migration.',str:'Problem Solving, Leadership',imp:'Documentation',date:'2025-04-01'},
+{id:2,eid:2,rvr:'Sunita Rao',per:'Q1 2025',score:4,status:'Completed',cmt:'Exceeded campaign targets by 20%.',str:'Creativity, Analytics',imp:'Budget management',date:'2025-04-02'},
+{id:3,eid:3,rvr:'Vikram Das',per:'Q1 2025',score:3,status:'Completed',cmt:'Managed recruitment effectively.',str:'Communication',imp:'Process automation',date:'2025-04-03'},
+{id:4,eid:4,rvr:'Meena Nair',per:'Q1 2025',score:4,status:'Completed',cmt:'Strong sales numbers.',str:'Negotiation, CRM',imp:'Reporting',date:'2025-04-04'},
+{id:5,eid:5,rvr:'Pooja Gupta',per:'Q1 2025',score:2,status:'Pending',cmt:'Needs improvement in forecasting.',str:'Excel skills',imp:'Forecasting',date:'2025-04-05'},
+{id:6,eid:6,rvr:'Rajesh Kumar',per:'Q1 2025',score:5,status:'Completed',cmt:'Outstanding redesign of the product UI.',str:'Creativity, User Research',imp:'Prototyping speed',date:'2025-04-06'},
+];
+goals=[
+{id:1,eid:1,title:'AWS Solutions Architect certification',cat:'Technical',due:'2025-06-30',desc:'Lead cloud initiatives',done:false},
+{id:2,eid:2,title:'Increase social media engagement 40%',cat:'Revenue',due:'2025-07-15',desc:'Grow LinkedIn and Twitter',done:true},
+{id:3,eid:4,title:'Close 15 enterprise deals in Q2',cat:'Revenue',due:'2025-06-30',desc:'Focus on enterprise segment',done:false},
+{id:4,eid:6,title:'Build company-wide design system',cat:'Technical',due:'2025-08-01',desc:'Component library for all products',done:true},
+];
+save();
+}
+
+function save(){localStorage.setItem('ap2_e',JSON.stringify(emps));localStorage.setItem('ap2_r',JSON.stringify(revs));localStorage.setItem('ap2_g',JSON.stringify(goals));}
+function ge(id){return emps.find(e=>e.id===id);}
+function gname(id){const e=ge(id);return e?e.fn+' '+e.ln:'Unknown';}
+function ger(id){return revs.filter(r=>r.eid===id);}
+function avgS(id){const r=ger(id);if(!r.length)return 0;return+(r.reduce((a,b)=>a+b.score,0)/r.length).toFixed(1);}
+function rlabel(s){if(s>=4.5)return'Excellent';if(s>=3.5)return'Good';if(s>=2.5)return'Average';if(s>=1.5)return'Below Avg';return'Poor';}
+function rcls(s){if(s>=4.5)return'exc';if(s>=3.5)return'good';if(s>=2.5)return'avg';if(s>=1.5)return'avg';return'poor';}
+function slabel(s){return['','Poor','Below Avg','Average','Good','Excellent'][s]||'';}
+function avc(name){const cs=['#5b4cf5','#12b76a','#0ea5e9','#f43f5e','#f79009','#8b5cf6','#06b6d4','#ec4899'];let h=0;for(let c of name)h=c.charCodeAt(0)+h*31;return cs[Math.abs(h)%cs.length];}
+function ini(fn,ln){return(fn[0]||'')+(ln[0]||'');}
+function fdt(d){if(!d)return'—';return new Date(d).toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'});}
+function stars(n){return'★'.repeat(n)+'☆'.repeat(5-n);}
+
+let cur='dash';
+function go(p){
+  document.querySelectorAll('.page').forEach(x=>x.classList.remove('active'));
+  document.querySelectorAll('.nav-item').forEach(x=>x.classList.remove('active'));
+  document.getElementById('p-'+p).classList.add('active');
+  document.querySelectorAll('.nav-item').forEach(x=>{if(x.getAttribute('onclick')&&x.getAttribute('onclick').includes("'"+p+"'"))x.classList.add('active');});
+  cur=p;render(p);counts();
+}
+function counts(){
+  document.getElementById('nb-emp').textContent=emps.length;
+  document.getElementById('nb-rev').textContent=revs.length;
+  document.getElementById('nb-goal').textContent=goals.length;
+}
+function render(p){
+  if(p==='dash')rDash();
+  if(p==='employees')renderEmps();
+  if(p==='reviews')renderRevs();
+  if(p==='goals')renderGoals();
+  if(p==='analytics')rAnalytics();
+}
+
+function rDash(){
+  document.getElementById('s-total').textContent=emps.length;
+  const done=revs.filter(r=>r.status==='Completed').length;
+  document.getElementById('s-done').textContent=done;
+  const sc=revs.filter(r=>r.score);
+  const av=sc.length?(sc.reduce((a,b)=>a+b.score,0)/sc.length).toFixed(1):'—';
+  document.getElementById('s-avg').textContent=av;
+  const gd=goals.filter(g=>g.done).length;
+  document.getElementById('s-goals').textContent=gd;
+
+  const dist=[0,0,0,0,0];
+  revs.forEach(r=>{if(r.score>=1&&r.score<=5)dist[r.score-1]++;});
+  const mxD=Math.max(...dist,1);
+  const cls2=['poor','avg','avg','good','exc'];
+  const bclr=['#f43f5e','#f79009','#0ea5e9','#12b76a','#5b4cf5'];
+  const lbls=['Poor','Below','Avg','Good','Excel'];
+  document.getElementById('dash-dist').innerHTML=dist.map((v,i)=>`<div class="bar-col"><div class="bar-num">${v}</div><div class="bar-body" style="height:${Math.max(8,v/mxD*100)}px;background:${bclr[i]}22;border:1.5px solid ${bclr[i]}44;position:relative;overflow:hidden"><div style="position:absolute;bottom:0;left:0;right:0;height:${v?100:0}%;background:${bclr[i]};border-radius:4px 4px 0 0"></div></div><div class="bar-lbl">${lbls[i]}</div></div>`).join('');
+
+  const dm={};emps.forEach(e=>{const r=ger(e.id);if(r.length){const a=r.reduce((s,x)=>s+x.score,0)/r.length;(dm[e.dept]=dm[e.dept]||[]).push(a);}});
+  const da=Object.entries(dm).map(([d,vs])=>({d,a:+(vs.reduce((a,b)=>a+b,0)/vs.length).toFixed(1)})).sort((a,b)=>b.a-a.a);
+  document.getElementById('dash-dept').innerHTML=da.map(x=>`<div style="display:flex;align-items:center;gap:10px;margin-bottom:11px"><div style="width:76px;font-size:11px;font-weight:700;color:var(--ink3)">${x.d}</div><div class="prog-wrap" style="flex:1"><div class="prog-fill" style="width:${x.a/5*100}%;background:var(--violet)"></div></div><div style="font-size:12px;font-weight:700;font-family:'DM Mono';color:var(--violet);width:28px">${x.a}</div></div>`).join('')||'<div style="color:var(--ink3);font-size:13px">No data yet</div>';
+
+  const rec=[...revs].sort((a,b)=>new Date(b.date)-new Date(a.date)).slice(0,6);
+  const tb=document.getElementById('dash-rev-body');
+  if(!rec.length){tb.innerHTML='<tr><td colspan="6" style="text-align:center;color:var(--ink3);padding:32px">No reviews yet</td></tr>';return;}
+  tb.innerHTML=rec.map(r=>{
+    const e=ge(r.eid);if(!e)return'';
+    const c=avc(e.fn+e.ln);
+    return`<tr><td><div class="emp-cell"><div class="avatar" style="background:${c}18;color:${c}">${ini(e.fn,e.ln)}</div><div><div class="emp-name">${e.fn} ${e.ln}</div><div class="emp-sub">${e.pos}</div></div></div></td><td><span class="badge b-pend" style="background:${c}14;color:${c}">${e.dept}</span></td><td><span style="font-family:'DM Mono';font-weight:700;color:var(--ink2)">${r.score}.0</span>&nbsp;<span class="stars" style="font-size:11px">${stars(r.score)}</span></td><td><span class="badge b-${rcls(r.score)}">${slabel(r.score)}</span></td><td><span class="badge b-${r.status==='Completed'?'done':'pend'}">${r.status}</span></td><td style="color:var(--ink3);font-size:12px">${fdt(r.date)}</td></tr>`;
+  }).join('');
+}
+
+function renderEmps(){
+  const q=(document.getElementById('emp-search')||{}).value||'';
+  const depts=['All',...new Set(emps.map(e=>e.dept))];
+  document.getElementById('dept-chips').innerHTML=depts.map(d=>`<div class="chip${deptFilter===d?' on':''}" onclick="setDF('${d}')">${d}</div>`).join('');
+  let f=emps.filter(e=>{
+    const m=!q||(e.fn+' '+e.ln+e.dept+e.pos).toLowerCase().includes(q.toLowerCase());
+    return m&&(deptFilter==='All'||e.dept===deptFilter);
+  });
+  document.getElementById('emp-empty').style.display=f.length?'none':'block';
+  const c=avc;
+  document.getElementById('emp-body').innerHTML=f.map(e=>{
+    const col=c(e.fn+e.ln);const av=avgS(e.id);const lbl=av?rlabel(av):'—';const cl=av?rcls(av):'pend';
+    return`<tr><td><div class="emp-cell"><div class="avatar" style="background:${col}18;color:${col}">${ini(e.fn,e.ln)}</div><div><div class="emp-name">${e.fn} ${e.ln}</div><div class="emp-sub">${e.email}</div></div></div></td><td><span class="badge b-pend" style="background:${col}14;color:${col}">${e.dept}</span></td><td style="color:var(--ink2);font-weight:500">${e.pos}</td><td style="color:var(--ink3);font-size:12px">${fdt(e.join)}</td><td><span style="font-family:'DM Mono';font-weight:700;color:var(--ink2)">${av?av+'/5':'—'}</span></td><td><span class="badge b-${cl}">${lbl}</span></td><td><div style="display:flex;gap:6px"><button class="btn btn-success btn-sm" onclick="quickRev(${e.id})">Review</button><button class="btn btn-danger btn-sm" onclick="delEmp(${e.id})">Remove</button></div></td></tr>`;
+  }).join('');
+}
+function setDF(d){deptFilter=d;renderEmps();}
+function quickRev(id){openM('rev');setTimeout(()=>{const s=document.getElementById('r-emp');if(s)s.value=id;},50);}
+
+function renderRevs(){
+  const q=(document.getElementById('rev-search')||{}).value||'';
+  let f=revs.filter(r=>{const e=ge(r.eid);if(!e)return false;return!q||(e.fn+' '+e.ln+r.rvr+r.per).toLowerCase().includes(q.toLowerCase());});
+  document.getElementById('rev-empty').style.display=f.length?'none':'block';
+  document.getElementById('rev-body').innerHTML=f.map(r=>{
+    const e=ge(r.eid);if(!e)return'';const col=avc(e.fn+e.ln);
+    return`<tr><td><div class="emp-cell"><div class="avatar" style="background:${col}18;color:${col}">${ini(e.fn,e.ln)}</div><div><div class="emp-name">${e.fn} ${e.ln}</div><div class="emp-sub">${e.dept}</div></div></div></td><td style="color:var(--ink2);font-size:12px">${r.rvr}</td><td><span class="badge b-pend">${r.per}</span></td><td><span class="stars">${stars(r.score)}</span>&nbsp;<span style="font-family:'DM Mono';font-size:12px;font-weight:700;color:var(--ink3)">${r.score}.0</span></td><td style="font-size:12px;color:var(--ink3);max-width:140px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${r.str||'—'}</td><td><span class="badge b-${r.status==='Completed'?'done':'pend'}">${r.status}</span></td><td><button class="btn btn-danger btn-sm" onclick="delRev(${r.id})">Delete</button></td></tr>`;
+  }).join('');
+}
+
+function renderGoals(){
+  const el=document.getElementById('goals-wrap');
+  document.getElementById('goals-empty').style.display=goals.length?'none':'block';
+  if(!goals.length){el.innerHTML='';return;}
+  const byE={};goals.forEach(g=>{(byE[g.eid]=byE[g.eid]||[]).push(g);});
+  const catColors={'Technical':'var(--sky)','Leadership':'var(--violet)','Communication':'var(--emerald)','Productivity':'var(--amber)','Learning':'#8b5cf6','Revenue':'var(--rose)'};
+  el.innerHTML=Object.entries(byE).map(([eid,gs])=>{
+    const e=ge(parseInt(eid));if(!e)return'';
+    const col=avc(e.fn+e.ln);const dc=gs.filter(g=>g.done).length;
+    return`<div class="goal-card"><div class="goal-card-head"><div class="emp-cell"><div class="avatar" style="background:${col}18;color:${col};width:30px;height:30px;font-size:11px">${ini(e.fn,e.ln)}</div><div><div class="emp-name">${e.fn} ${e.ln}</div><div class="emp-sub">${e.pos}</div></div></div><div style="font-size:12px;font-weight:700;color:var(--ink3)">${dc}/${gs.length} done</div></div>${gs.map(g=>`<div class="goal-item"><div class="goal-check${g.done?' done':''}" onclick="togGoal(${g.id})"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></div><div class="goal-body"><div class="goal-title${g.done?' done':''}">${g.title}</div><div class="goal-meta"><span class="badge b-pend" style="background:${catColors[g.cat]||'var(--violet)'}14;color:${catColors[g.cat]||'var(--violet)'};font-size:10px;padding:3px 8px">${g.cat}</span><span style="font-size:11px;color:var(--ink3)">Due ${fdt(g.due)}</span></div>${g.desc?`<div class="goal-desc">${g.desc}</div>`:''}</div><button class="btn btn-danger btn-sm" onclick="delGoal(${g.id})" style="flex-shrink:0">✕</button></div>`).join('')}</div>`;
+  }).join('');
+}
+
+function rAnalytics(){
+  const ranked=emps.map(e=>({e,av:avgS(e.id)})).filter(x=>x.av>0).sort((a,b)=>b.av-a.av);
+  if(ranked.length){document.getElementById('a-top').textContent=ranked[0].e.fn+' '+ranked[0].e.ln;document.getElementById('a-top-s').textContent=ranked[0].av+'/5.0 avg score';}
+  const dm={};emps.forEach(e=>{const a=avgS(e.id);if(a)(dm[e.dept]=dm[e.dept]||[]).push(a);});
+  const dr=Object.entries(dm).map(([d,vs])=>({d,a:+(vs.reduce((a,b)=>a+b,0)/vs.length).toFixed(1)})).sort((a,b)=>b.a-a.a);
+  if(dr.length)document.getElementById('a-dept').textContent=dr[0].d;
+  document.getElementById('a-pend').textContent=revs.filter(r=>r.status==='Pending').length;
+
+  const cols=['#5b4cf5','#12b76a','#0ea5e9','#f43f5e','#f79009','#8b5cf6'];
+  document.getElementById('a-all-chart').innerHTML=emps.map((e,i)=>{
+    const s=avgS(e.id);const c=cols[i%cols.length];
+    return`<div class="bar-col"><div class="bar-num">${s||'—'}</div><div class="bar-body" style="height:${s?Math.max(10,s/5*130):6}px;background:${c}22;border:1.5px solid ${c}44;position:relative;overflow:hidden"><div style="position:absolute;bottom:0;left:0;right:0;height:${s?100:0}%;background:${c};border-radius:4px 4px 0 0"></div></div><div class="bar-lbl">${e.fn}</div></div>`;
+  }).join('');
+
+  const lb=emps.map(e=>({e,av:avgS(e.id),cnt:ger(e.id).length})).sort((a,b)=>b.av-a.av);
+  const rm=['rank-1','rank-2','rank-3'];
+  document.getElementById('lb-body').innerHTML=lb.map((x,i)=>{
+    const col=avc(x.e.fn+x.e.ln);
+    return`<tr><td><div class="lboard-rank ${rm[i]||''}" style="${i>2?'background:var(--paper2);color:var(--ink3)':''}">${i<3?['1st','2nd','3rd'][i]:'#'+(i+1)}</div></td><td><div class="emp-cell"><div class="avatar" style="background:${col}18;color:${col};width:30px;height:30px;font-size:11px">${ini(x.e.fn,x.e.ln)}</div><div class="emp-name">${x.e.fn} ${x.e.ln}</div></div></td><td style="color:var(--ink2)">${x.e.dept}</td><td><span style="font-family:'DM Mono';font-weight:800;font-size:15px;color:var(--violet)">${x.av||'—'}</span></td><td style="color:var(--ink3)">${x.cnt}</td><td><span class="badge b-${x.av?rcls(x.av):'pend'}">${x.av?rlabel(x.av):'No reviews'}</span></td></tr>`;
+  }).join('');
+}
+
+function openM(n){
+  if(n==='rev'||n==='goal'){const s=document.getElementById(n==='rev'?'r-emp':'g-emp');s.innerHTML=emps.map(e=>`<option value="${e.id}">${e.fn} ${e.ln} — ${e.dept}</option>`).join('');}
+  selScore=0;document.querySelectorAll('.score-btn').forEach(b=>b.classList.remove('active'));
+  document.getElementById('m-'+n).classList.add('open');
+}
+function closeM(n){document.getElementById('m-'+n).classList.remove('open');}
+function pickScore(s){selScore=s;document.querySelectorAll('.score-btn').forEach((b,i)=>b.classList.toggle('active',i===s-1));}
+
+function addEmp(){
+  const fn=document.getElementById('e-fn').value.trim(),ln=document.getElementById('e-ln').value.trim();
+  if(!fn||!ln){toast('Enter first and last name','error');return;}
+  emps.push({id:Date.now(),fn,ln,dept:document.getElementById('e-dept').value,pos:document.getElementById('e-pos').value||'Employee',email:document.getElementById('e-email').value||'',join:document.getElementById('e-join').value||'',sal:+document.getElementById('e-sal').value||0,mgr:document.getElementById('e-mgr').value||''});
+  save();closeM('emp');['e-fn','e-ln','e-pos','e-email','e-sal','e-mgr'].forEach(id=>document.getElementById(id).value='');
+  toast('Employee added successfully');render(cur);counts();
+}
+function delEmp(id){
+  if(!confirm('Remove this employee and all their data?'))return;
+  emps=emps.filter(e=>e.id!==id);revs=revs.filter(r=>r.eid!==id);goals=goals.filter(g=>g.eid!==id);
+  save();render(cur);counts();toast('Employee removed');
+}
+function addRev(){
+  if(!selScore){toast('Please select a score','error');return;}
+  revs.push({id:Date.now(),eid:+document.getElementById('r-emp').value,rvr:document.getElementById('r-rvr').value||'HR',per:document.getElementById('r-per').value||'Q2 2025',score:selScore,status:document.getElementById('r-status').value,cmt:document.getElementById('r-cmt').value||'',str:document.getElementById('r-str').value||'',imp:document.getElementById('r-imp').value||'',date:new Date().toISOString().split('T')[0]});
+  save();closeM('rev');['r-rvr','r-per','r-cmt','r-str','r-imp'].forEach(id=>document.getElementById(id).value='');
+  selScore=0;document.querySelectorAll('.score-btn').forEach(b=>b.classList.remove('active'));
+  toast('Review saved');render(cur);counts();
+}
+function delRev(id){revs=revs.filter(r=>r.id!==id);save();render(cur);counts();toast('Review deleted');}
+function addGoal(){
+  const t=document.getElementById('g-title').value.trim();
+  if(!t){toast('Enter a goal title','error');return;}
+  goals.push({id:Date.now(),eid:+document.getElementById('g-emp').value,title:t,cat:document.getElementById('g-cat').value,due:document.getElementById('g-due').value||'',desc:document.getElementById('g-desc').value||'',done:false});
+  save();closeM('goal');['g-title','g-due','g-desc'].forEach(id=>document.getElementById(id).value='');
+  toast('Goal added');render(cur);counts();
+}
+function delGoal(id){goals=goals.filter(g=>g.id!==id);save();renderGoals();}
+function togGoal(id){const g=goals.find(x=>x.id===id);if(g){g.done=!g.done;save();renderGoals();}}
+
+let toastT;
+function toast(msg,type='success'){
+  const t=document.getElementById('toast');
+  document.getElementById('toast-msg').textContent=msg;
+  t.className='toast '+type;
+  t.classList.add('show');
+  clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove('show'),3000);
+}
+
+document.querySelectorAll('.modal-bg').forEach(o=>o.addEventListener('click',e=>{if(e.target===o)o.classList.remove('open');}));
+document.getElementById('e-join').valueAsDate=new Date();
+rDash();counts();
+</script>
